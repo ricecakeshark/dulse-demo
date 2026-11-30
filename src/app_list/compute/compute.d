@@ -43,8 +43,8 @@ class ComputeDemo : AppInterface
 		core.subsystem.query(timer, logger);
 		gc.create(cb, swapchain_texture);
 		// Render Shader
-		scope GpuVertexShader vertex_shader;
-		scope GpuFragmentShader fragment_shader;
+		GpuVertexShader vertex_shader;
+		GpuFragmentShader fragment_shader;
 		gc.create(render_pipeline, vertex_shader, fragment_shader);
 		vertex_shader.create(
 			ShaderFile("fwd_texture.vert", gc.get_shader_format()),
@@ -55,7 +55,7 @@ class ComputeDemo : AppInterface
 			GpuShaderArguments(1, 4, 0, 0),
 		);
 		// Render Pipeline
-		scope GraphicsPipelineCreateInfo render_pipeline_info;
+		GraphicsPipelineCreateInfo render_pipeline_info;
 		render_pipeline_info.vertex_shader = vertex_shader;
 		render_pipeline_info.fragment_shader = fragment_shader;
 		with (render_pipeline_info)
@@ -166,8 +166,8 @@ class ComputeDemo : AppInterface
 		index_buffer.create(object_geometry.count_index, GpuIndexElementSize._32bit);
 
 		// upload
-		scope GpuBufferTransferBuffer buffer_transfer_buffer;
-		scope GpuTextureTransferBuffer tb_texture;
+		GpuBufferTransferBuffer buffer_transfer_buffer;
+		GpuTextureTransferBuffer tb_texture;
 		gc.create(buffer_transfer_buffer, tb_texture);
 		buffer_transfer_buffer.prepare(object_geometry);
 		tb_texture.prepare(object_image);

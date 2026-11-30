@@ -11,12 +11,12 @@ import core.memory : GC;
 
 void main()
 {
-	scope Core core;
-	scope GraphicsSubsystem graphics;
-	scope TimerSubsystem timer;
-	scope LoggerSubsystem logger;
-	scope InputSubsystem input;
-	scope MixerSubsystem mixer;
+	Core core;
+	GraphicsSubsystem graphics;
+	TimerSubsystem timer;
+	LoggerSubsystem logger;
+	InputSubsystem input;
+	MixerSubsystem mixer;
 	scope AppInterface[] app_list;
 	scope LoopedInt!(4) app_index, app_index_next;
 

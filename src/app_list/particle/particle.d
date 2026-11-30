@@ -101,7 +101,7 @@ class ParticleDemo : AppInterface
 				GpuFilter.linear, GpuFilter.linear,
 		));
 		// object
-		scope Surface object_image;
+		Surface object_image;
 		object_image = new Surface();
 		object_image.load("./image/test_texture.png");
 		gc.create(object_texture);

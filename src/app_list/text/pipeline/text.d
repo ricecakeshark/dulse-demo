@@ -8,8 +8,8 @@ GraphicsContext create_pipeline_text(
 	out GraphicsPipeline pipeline
 )
 {
-	scope GpuVertexShader vertex_shader;
-	scope GpuFragmentShader fragment_shader;
+	GpuVertexShader vertex_shader;
+	GpuFragmentShader fragment_shader;
 	graphics_context.create(pipeline, vertex_shader, fragment_shader);
 	vertex_shader.create(
 		ShaderFile("text.vert", graphics_context.device.get_shader_format()), //ShaderFile("const_position.vert", graphics_context.device.get_shader_format()),
@@ -19,7 +19,7 @@ GraphicsContext create_pipeline_text(
 		ShaderFile("text.frag", graphics_context.device.get_shader_format()),
 		GpuShaderArguments(1, 1, 0, 0),
 	);
-	scope GfxGraphicsPipelineCreateInfo pipeline_create_info;
+	GfxGraphicsPipelineCreateInfo pipeline_create_info;
 	pipeline_create_info.vertex_shader = vertex_shader;
 	pipeline_create_info.fragment_shader = fragment_shader;
 	with (pipeline_create_info)

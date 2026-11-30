@@ -8,8 +8,8 @@ GraphicsContext create_pipeline_particle_draw(
 	out GraphicsPipeline particle_pipeline
 )
 {
-	scope GpuVertexShader vertex_shader;
-	scope GpuFragmentShader fragment_shader;
+	GpuVertexShader vertex_shader;
+	GpuFragmentShader fragment_shader;
 	graphics_context.create(particle_pipeline, vertex_shader, fragment_shader);
 	vertex_shader.create(
 		ShaderFile("particle.vert", graphics_context.get_shader_format()),
@@ -20,7 +20,7 @@ GraphicsContext create_pipeline_particle_draw(
 		GpuShaderArguments(0, 2, 0, 0),
 	);
 	// Defer Pipeline
-	scope GfxGraphicsPipelineCreateInfo particle_pipeline_info;
+	GfxGraphicsPipelineCreateInfo particle_pipeline_info;
 	particle_pipeline_info.vertex_shader = vertex_shader;
 	particle_pipeline_info.fragment_shader = fragment_shader;
 	with (particle_pipeline_info)

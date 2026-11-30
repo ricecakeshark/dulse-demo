@@ -185,8 +185,8 @@ class CubeDeferDemo : AppInterface
 		light_buffer.create(16+(LightPoint.sizeof*uniform_light.list.length));
 
 		// upload
-		scope GpuBufferTransferBuffer buffer_transfer_buffer, btb_light;
-		scope GpuTextureTransferBuffer tb_texture;
+		GpuBufferTransferBuffer buffer_transfer_buffer, btb_light;
+		GpuTextureTransferBuffer tb_texture;
 		gc.create(buffer_transfer_buffer, btb_light, tb_texture);
 		buffer_transfer_buffer.prepare(object_geometry);
 		btb_light.create(16+(LightPoint.sizeof*uniform_light.list.length))
