@@ -62,8 +62,8 @@ class ComputeDemo : AppInterface
 		{
 			vertex_input_state = GpuVertexInputState(
 				[
-					vertex_buffer_description!(float[3], float[3], float[2])
-				],
+				vertex_buffer_description!(float[3], float[3], float[2])
+			],
 				vertex_attributes!(float[3], float[3], float[2])(0),
 			);
 			primitive_type = GpuPrimitiveType.triangle_list;
@@ -179,10 +179,10 @@ class ComputeDemo : AppInterface
 					buffer_transfer_buffer,
 					vertex_buffer, index_buffer,
 			),
-			sequence(
-				tb_texture,
-				object_texture,
-			),
+		sequence(
+			tb_texture,
+			object_texture,
+		),
 		)
 			.submit();
 		return;
@@ -250,7 +250,7 @@ class ComputeDemo : AppInterface
 
 			// render
 			cb.render(
-				(render_pass) {
+				(scope render_pass) {
 				vertex_model.mat_model =
 					matrix_scaling!true(Vec3(1.0, 1.0, 1.0))
 					* Quaternion!float(Vec3(1.0f, 1.0f, 0.0f), 1.0 * timer.past * 0.001 * 0.001).to_matrix.resize!(4, 4);
@@ -270,7 +270,7 @@ class ComputeDemo : AppInterface
 						render_pipeline,
 						object_texture,
 						vertex_buffer, index_buffer,
-					)
+				)
 					.push_vertex(1, vertex_view, vertex_model)
 					.push_fragment(0, fragment_scene, fragment_view, fragment_model, fragment_light,)
 					.draw_indexed(ParamIndexedPrimitive(cast(uint) object_geometry.count_index, 1, 0, 0, 0));
@@ -281,12 +281,12 @@ class ComputeDemo : AppInterface
 
 			// compute
 			cb.compute(
-				(compute_pass) {
+				(scope compute_pass) {
 				compute_pass
 					.bind_all(
 						compute_pipeline,
 						alt_texture.src.binding,
-					)
+				)
 					.push(UniformCompute(960f, 540f))
 					.dispatch(
 						compute_pipeline.dispatch_size(gc.client_size),);

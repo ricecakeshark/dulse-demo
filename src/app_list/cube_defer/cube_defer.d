@@ -66,17 +66,17 @@ class CubeDeferDemo : AppInterface
 			LightPoint(
 				Vec4(0f, 0f, -3f, 0f),
 				Vec4(1f, 1f, 1f, 0.5f),
-			),
-			LightPoint(
-				Vec4(0f, -2f, 0f, 0f),
-				Vec4(1f, 0f, 0f, 1f),
-			),LightPoint(
-				Vec4(-2f, 0f, 0f, 0f),
-				Vec4(0f, 1f, 0f, 1f),
-			),LightPoint(
-				Vec4(+2f, 0f, 0f, 0f),
-				Vec4(0f, 0f, 1f, 1f),
-			),
+		),
+		LightPoint(
+			Vec4(0f, -2f, 0f, 0f),
+			Vec4(1f, 0f, 0f, 1f),
+		), LightPoint(
+			Vec4(-2f, 0f, 0f, 0f),
+			Vec4(0f, 1f, 0f, 1f),
+		), LightPoint(
+			Vec4(+2f, 0f, 0f, 0f),
+			Vec4(0f, 0f, 1f, 1f),
+		),
 		);
 		core.subsystem.query(timer, logger);
 		gc.create(command_buffer, swapchain_texture, /+fence+/ );
@@ -182,14 +182,14 @@ class CubeDeferDemo : AppInterface
 		gc.create(vertex_buffer, index_buffer, light_buffer);
 		vertex_buffer.create(object_geometry.count_vertex, object_geometry.stride_vertex);
 		index_buffer.create(object_geometry.count_index, GpuIndexElementSize._32bit);
-		light_buffer.create(16+(LightPoint.sizeof*uniform_light.list.length));
+		light_buffer.create(16 + (LightPoint.sizeof * uniform_light.list.length));
 
 		// upload
 		GpuBufferTransferBuffer buffer_transfer_buffer, btb_light;
 		GpuTextureTransferBuffer tb_texture;
 		gc.create(buffer_transfer_buffer, btb_light, tb_texture);
 		buffer_transfer_buffer.prepare(object_geometry);
-		btb_light.create(16+(LightPoint.sizeof*uniform_light.list.length))
+		btb_light.create(16 + (LightPoint.sizeof * uniform_light.list.length))
 			.map()
 			.set_array(uniform_light.list)
 			.unmap();
@@ -203,14 +203,14 @@ class CubeDeferDemo : AppInterface
 					vertex_buffer,
 					index_buffer,
 			),
-			sequence(
-				btb_light,
-				light_buffer,
-			),
-			sequence(
-				tb_texture,
-				object_texture,
-			),
+		sequence(
+			btb_light,
+			light_buffer,
+		),
+		sequence(
+			tb_texture,
+			object_texture,
+		),
 		)
 			.submit();
 		//.submit(fence);
@@ -246,129 +246,128 @@ class CubeDeferDemo : AppInterface
 			// g-buffer
 			command_buffer
 				.render!("g-buffer")(
-					(ref RenderPass render_pass) {
-					// prepare pipeline_defer
-					render_pass
-						.push_vertex(0, uniform_view)
-						.push_fragment(0, uniform_view);
-					// foreach entity
-					foreach (entity; entity_list)
-					{
-						// update UB
-						uniform_model_vert = UniformModelVert(
-							object_manager.component.get!TransformComponent(entity)
-							.model_matrix()
-						);
-						uniform_model_frag = UniformModelFrag(0.5f, 64.0f, entity.index + 1);
+				(scope RenderPass render_pass) {
+				// prepare pipeline_defer
+				render_pass
+					.push_vertex(0, uniform_view)
+					.push_fragment(0, uniform_view);
+				// foreach entity
+				foreach (entity; entity_list)
+				{
+					// update UB
+					uniform_model_vert = UniformModelVert(
+						object_manager.component.get!TransformComponent(entity)
+						.model_matrix()
+					);
+					uniform_model_frag = UniformModelFrag(0.5f, 64.0f, entity.index + 1);
 
-						render_pass
-							.bind_all(
-								pipeline_defer_texture,
-								object_texture,
-								vertex_buffer, index_buffer,
-							)
-							.push_vertex(1, uniform_model_vert)
-							.push_fragment(1, uniform_model_frag)
-							.draw_indexed(ParamIndexedPrimitive(cast(uint) object_geometry.count_index, 1, 0, 0, 0));
-					}
-					return;
-				},
-					GpuColorTargetInfo(
-						albedo_texture, GpuLoadOp.clear, GpuStoreOp.store,
-				),
+					render_pass
+						.bind_all(
+							pipeline_defer_texture,
+							object_texture,
+							vertex_buffer, index_buffer,
+					)
+						.push_vertex(1, uniform_model_vert)
+						.push_fragment(1, uniform_model_frag)
+						.draw_indexed(ParamIndexedPrimitive(cast(uint) object_geometry.count_index, 1, 0, 0, 0));
+				}
+				return;
+			},
 				GpuColorTargetInfo(
-					normal_texture, GpuLoadOp.clear, GpuStoreOp.store,
-				),
-				GpuColorTargetInfo(
-					material_texture, GpuLoadOp.clear, GpuStoreOp.store,
-				),
-				GpuColorTargetInfo(
-					entity_texture, 0, 0, ColorF(0f, 0f, 0f, 0f), GpuLoadOp.clear, GpuStoreOp.store,
-				),
-				GpuDepthStencilTargetInfo(
-					depth_texture.handle,
-					1.0f,
-					GpuLoadOp.clear, GpuStoreOp.dont_care,
-				),
+					albedo_texture, GpuLoadOp.clear, GpuStoreOp.store,
+			),
+			GpuColorTargetInfo(
+				normal_texture, GpuLoadOp.clear, GpuStoreOp.store,
+			),
+			GpuColorTargetInfo(
+				material_texture, GpuLoadOp.clear, GpuStoreOp.store,
+			),
+			GpuColorTargetInfo(
+				entity_texture, 0, 0, ColorF(0f, 0f, 0f, 0f), GpuLoadOp.clear, GpuStoreOp.store,
+			),
+			GpuDepthStencilTargetInfo(
+				depth_texture.handle,
+				1.0f,
+				GpuLoadOp.clear, GpuStoreOp.dont_care,
+			),
 			);
 			// light
 			command_buffer
-				.push("light")
-				.compute(
-					(compute_pass) {
-					compute_pass
-						.bind_all(
-							pipeline_light,
-							depth_texture.binding,
-							albedo_texture.binding,
-							normal_texture.binding,
-							material_texture.binding,
-							light_buffer,
-						)
-						.push(0, uniform_scene, uniform_view,)
-						.dispatch(
-							pipeline_light.dispatch_size(gc.client_size)
-						);
-					return;
-				},
-					GpuStorageTextureReadWriteBinding(color_texture),
-				).pop();
+				.compute!("lighting")(
+				(scope compute_pass) {
+				compute_pass
+					.bind_all(
+						pipeline_light,
+						depth_texture.binding,
+						albedo_texture.binding,
+						normal_texture.binding,
+						material_texture.binding,
+						light_buffer,
+				)
+					.push(0, uniform_scene, uniform_view,)
+					.dispatch(
+						pipeline_light.dispatch_size(gc.client_size)
+				);
+				return;
+			},
+				GpuStorageTextureReadWriteBinding(color_texture),
+			);
 			// pre_edge
 			command_buffer
-				.compute(
-					(compute_pass) {
-					compute_pass.bind_all(
-						pipeline_pre_edge,
-						depth_texture.binding,
-						normal_texture.binding,
-						entity_texture.binding,
-					);
-
-					compute_pass
-						.push(0, uniform_view)
-						.dispatch(
-							pipeline_pre_edge.dispatch_size(gc.client_size)
-						);
-					return;
-				},
-					GpuStorageTextureReadWriteBinding(edge_texture),
+				.compute!("pre_edge")(
+				(scope compute_pass) {
+				compute_pass.bind_all(
+					pipeline_pre_edge,
+					depth_texture.binding,
+					normal_texture.binding,
+					entity_texture.binding,
 				);
+
+				compute_pass
+					.push(0, uniform_view)
+					.dispatch(
+						pipeline_pre_edge.dispatch_size(gc.client_size)
+				);
+				return;
+			},
+				GpuStorageTextureReadWriteBinding(edge_texture),
+			);
 			// compose
 			alt_texture.swap();
 			command_buffer
-				.compute(
-					(compute_pass) {
-					compute_pass
-						.bind_all(
-							pipeline_compose,
-							depth_texture.binding,
-							albedo_texture.binding,
-							color_texture.binding,
-						)
-						.dispatch(
-							pipeline_compose.dispatch_size(gc.client_size)
-						);
-					return;
-				},
-					GpuStorageTextureReadWriteBinding(alt_texture.dest),
+				.compute!("compose")(
+				(scope compute_pass) {
+				compute_pass
+					.bind_all(
+						pipeline_compose,
+						depth_texture.binding,
+						albedo_texture.binding,
+						color_texture.binding,
+				)
+					.dispatch(
+						pipeline_compose.dispatch_size(gc.client_size)
 				);
+				return;
+			},
+				GpuStorageTextureReadWriteBinding(alt_texture.dest),
+			);
 			// post_blur
 			alt_texture.swap();
-			command_buffer.compute(
-				(compute_pass) {
+			command_buffer.compute!("post_plur")(
+				(scope compute_pass) {
 				compute_pass.bind(pipeline_post_blur)
 					.bind(
 						depth_texture.binding,
 						alt_texture.src.binding,
-					)
+				)
 					.push(
 						0,
 						UniformPostBlur(0.1, 5.0,),
 						uniform_view,
-					)
+				)
 					.dispatch(
 						pipeline_post_blur.dispatch_size(gc.client_size),
-					);
+				);
 				return;
 			},
 				GpuStorageTextureReadWriteBinding(alt_texture.dest),
@@ -376,46 +375,46 @@ class CubeDeferDemo : AppInterface
 
 			// post_fog
 			alt_texture.swap();
-			command_buffer.compute(
-				(compute_pass) {
+			command_buffer.compute!("post_fog")(
+				(scope compute_pass) {
 				compute_pass.bind(pipeline_post_fog)
 					.bind(
 						depth_texture.binding,
 						alt_texture.src.binding,
-					)
+				)
 					.push(
 						0,
 						UniformPostFog(0.5, 10.0, ColorF(1.0, 1.0, 1.0, 0.3)),
 						uniform_view,
-					)
+				)
 					.dispatch(
 						pipeline_post_fog.dispatch_size(gc.client_size),
-					);
+				);
 				return;
 			},
 				GpuStorageTextureReadWriteBinding(alt_texture.dest),
 			);
 			// post_edge
-			command_buffer.compute(
-				(compute_pass) {
+			command_buffer.compute!("post_edge")(
+				(scope compute_pass) {
 				compute_pass.bind(pipeline_post_edge)
 					.bind(
 						edge_texture.binding,
-					)
+				)
 					.push(
 						0,
 						UniformEdgeThreshold(
-							0f,0.25f,0.5f,
-						),
-						UniformEdgeColor(
-						Vec4(1.0f, 1.0f, 0.0f, 1.0f),
-						Vec4(0.0f, 0.0f, 0.0f, 1.0f),
-						Vec4(0.0f, 1.0f, 1.0f, 1.0f),
-					)
+						0f, 0.25f, 0.5f,
+					),
+				UniformEdgeColor(
+					Vec4(1.0f, 1.0f, 0.0f, 1.0f),
+					Vec4(0.0f, 0.0f, 0.0f, 1.0f),
+					Vec4(0.0f, 1.0f, 1.0f, 1.0f),
+				)
 				)
 					.dispatch(
 						pipeline_post_edge.dispatch_size(gc.client_size),
-					);
+				);
 				return;
 			},
 				GpuStorageTextureReadWriteBinding(alt_texture.dest),
@@ -426,21 +425,21 @@ class CubeDeferDemo : AppInterface
 			uniform_color.color = UniformColorColor(+0.0, 1.0);
 			uniform_color.tone = UniformColorTone(0.1, 1.0, 0.0, 12.5);
 			alt_texture.swap();
-			command_buffer.compute(
-				(compute_pass) {
+			command_buffer.compute!("color_process")(
+				(scope compute_pass) {
 				compute_pass.bind(pipeline_post_color)
 					.bind(
 						alt_texture.src.binding,
-					)
+				)
 					.push(
 						0,
 						uniform_color.mode,
 						uniform_color.color,
 						uniform_color.tone,
-					)
+				)
 					.dispatch(
 						pipeline_post_color.dispatch_size(gc.client_size),
-					);
+				);
 				return;
 			},
 				GpuStorageTextureReadWriteBinding(alt_texture.dest),

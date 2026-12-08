@@ -9,7 +9,7 @@ import dulse_gfx;
 import dulse_gfx_preset;
 
 import std.math : PI_2;
-import std.range:repeat;
+import std.range : repeat;
 
 class ParticleDemo : AppInterface
 {
@@ -129,7 +129,7 @@ class ParticleDemo : AppInterface
 		cb.acquire_buffer()
 			.copy(
 				sequence(vi_buffer, vertex_buffer, index_buffer),
-			)
+		)
 			.submit();
 
 		// particle buffer
@@ -142,7 +142,7 @@ class ParticleDemo : AppInterface
 		);
 		bt_buffer.create(Particle.sizeof * 100);
 		Particle[100] particle_list;
-		foreach(ref particle;particle_list)
+		foreach (ref particle; particle_list)
 		{
 			particle = Particle(0);
 		}
@@ -153,7 +153,7 @@ class ParticleDemo : AppInterface
 		cb.acquire_buffer()
 			.copy(
 				sequence(bt_buffer, particle_buffer,),
-			)
+		)
 			.submit();
 
 		return;
@@ -190,11 +190,11 @@ class ParticleDemo : AppInterface
 		{
 			// process particle
 			cb.compute(
-				(pass) {
+				(scope pass) {
 				pass
 					.bind_all(
 						pipeline_particle_process,
-					)
+				)
 					.dispatch(1, 1, 1);
 				return;
 			},
@@ -202,30 +202,30 @@ class ParticleDemo : AppInterface
 			);
 
 			// render particle
-			cb.render(
-				(render_pass) {
+			cb.render!("particle")(
+				(scope render_pass) {
 				// prepare pipeline_defer
 				render_pass
 					.push_vert(1,
 						uniform_view, uniform_model_vert,
-					)
+				)
 					.push_frag(1,
 						uniform_view,
-					)
+				)
 					.bind_all(
 						pipeline_particle_draw,
-						vertex_buffer,index_buffer,
-					)
+						vertex_buffer, index_buffer,
+				)
 					.bind_to_vertex(0, particle_buffer,)
 					.draw_indexed(
-						ParamIndexedPrimitive(cast(uint)object_geometry.count_vertex, 100, 0, 0, )
-					);
+						ParamIndexedPrimitive(cast(uint) object_geometry.count_vertex, 100, 0, 0,)
+				);
 			},
 				[
-					GpuColorTargetInfo(
-						texture_alt.src, GpuLoadOp.clear, GpuStoreOp.store,
-					),
-				],
+				GpuColorTargetInfo(
+					texture_alt.src, GpuLoadOp.clear, GpuStoreOp.store,
+				),
+			],
 				GpuDepthStencilTargetInfo(
 					depth_texture.handle,
 					1.0f,

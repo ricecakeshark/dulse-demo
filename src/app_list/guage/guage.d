@@ -88,13 +88,13 @@ class GuageDemo : AppInterface
 				GpuLoadOp.clear, GpuStoreOp.store,
 			);
 			command_buffer.compute(
-				(compute_pass) {
+				(scope compute_pass) {
 				compute_pass.bind(guage_pipeline)
 					.push(
 						0, UniformGuageConst(),
 						UniformGuageParam(0.4 + cos(timer.past * 0.001) * 0.3, -sin(
 						timer.past * 0.001) * 0.1),
-					)
+				)
 					.dispatch(400 / 8, 400 / 8, 1);
 				return;
 			},

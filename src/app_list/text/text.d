@@ -103,7 +103,7 @@ class TextApp : AppInterface
 
 	void draw()
 	{
-		scope GpuColorTargetInfo color_target_info;
+		GpuColorTargetInfo color_target_info;
 		scope uint vertex_offset;
 		scope uint index_offset;
 		vertex_offset = 0;
@@ -114,13 +114,12 @@ class TextApp : AppInterface
 		scope UniformVertexModel ub_model;
 		scope UniformVertexModel ub_model_shadow;
 
-		
 		// text
 		string test_str = format("ABCDE 12345\n縁取り文字\n%s ms", timer.past);
 		text_context.set(test_str)
 			.get_text_size(tw, th)
 			.get_draw_data!(TextureGeometry)(text_mesh, text_texture);
-		
+
 		// view_matrix
 		ub_view.view_matrix =
 			transformer_look_at(Vec3(0f, 0f, -3f), Vec3(0f, 0f, 0f), Vec3(0f, 1f, 0f))
@@ -130,24 +129,24 @@ class TextApp : AppInterface
 			matrix_translate([-tw / 2.0f, th / 2.0f, 0.0f])
 			* matrix_scaling!true(Vec3(0.02f, 0.02f, 0.02f))
 			* Quaternion!float(Vec3(0.0f, 1.0f, 0.0f), cast(float) timer.past * inverse_usecs)
-			.to_matrix.resize!(4, 4);
+				.to_matrix.resize!(4, 4);
 
 		ub_model_shadow.model_matrix =
 			matrix_translate([-tw / 2.0f, th / 2.0f, 0.0f])
 			* matrix_scaling!true(Vec3(0.02f, 0.02f, 0.02f))
 			* Quaternion!float(Vec3(0.0f, 1.0f, 0.0f), cast(float) timer.past * inverse_usecs)
-			.to_matrix.resize!(4, 4)
+				.to_matrix.resize!(4, 4)
 			* matrix_translate([0f, 0.0f, +0.1f]);
 
 		assert(!ub_view.view_matrix.contain_nan);
 		assert(!ub_model.model_matrix.contain_nan);
-		
+
 		// transfer
 		buffer_transfer_buffer.map()
 			.set(text_mesh.vertices!(TextureGeometry), text_mesh.offset_vertex,)
 			.set(text_mesh.indices!(TextureGeometry), text_mesh.offset_index,)
 			.unmap();
-		
+
 		// upload
 		command_buffer
 			.acquire_buffer()
@@ -156,26 +155,25 @@ class TextApp : AppInterface
 					buffer_transfer_buffer,
 					vertex_buffer,
 					index_buffer,
-				)
 			)
+		)
 			.submit();
-			
+
 		// render
 		command_buffer.acquire_buffer()
 			.acquire_texture(swapchain_texture);
-		
+
 		if (swapchain_texture.handle !is null)
 		{
-			
+
 			color_target_info = GpuColorTargetInfo(
 				swapchain_texture,
 				GpuLoadOp.clear, GpuStoreOp.store,
 			);
 			color_target_info.clear_color = ColorF(0.1f, 0.1f, 0.1f, 1.0f);
-			
-			command_buffer.render(
-				(ref RenderPass pass) {
-					
+
+			command_buffer.render!("text")(
+				(scope RenderPass pass) {
 				pass
 					.bind_all(pipeline, vertex_buffer, index_buffer,)
 					.push_vert(0, ub_view, ub_model,)
@@ -213,7 +211,7 @@ class TextApp : AppInterface
 				pass
 					.bind_all(
 						pipeline, vertex_buffer, index_buffer,
-					)
+				)
 					.push_vert(1, ub_model_shadow)
 					.push_frag(
 						0,
@@ -228,12 +226,12 @@ class TextApp : AppInterface
 					text_texture,
 					sampler,
 				);
-				
+
 				return;
 			},
-				[color_target_info],
+				color_target_info,
 			);
-			
+
 		}
 		command_buffer.submit();
 		return;
