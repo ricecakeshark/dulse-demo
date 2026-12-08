@@ -6,7 +6,7 @@ import app_list.particle;
 import dulse;
 import dulse_sdl;
 import dulse_gfx;
-import dulse_preset;
+import dulse_gfx_preset;
 
 import std.math : PI_2;
 import std.range:repeat;

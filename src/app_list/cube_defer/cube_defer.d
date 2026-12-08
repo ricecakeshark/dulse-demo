@@ -6,7 +6,7 @@ import app_list.cube_defer;
 import dulse;
 import dulse_sdl;
 import dulse_gfx;
-import dulse_preset;
+import dulse_gfx_preset;
 
 import std.math;
 
@@ -245,7 +245,7 @@ class CubeDeferDemo : AppInterface
 		{
 			// g-buffer
 			command_buffer
-				.render(
+				.render!("g-buffer")(
 					(ref RenderPass render_pass) {
 					// prepare pipeline_defer
 					render_pass
@@ -293,6 +293,7 @@ class CubeDeferDemo : AppInterface
 			);
 			// light
 			command_buffer
+				.push("light")
 				.compute(
 					(compute_pass) {
 					compute_pass
@@ -311,7 +312,7 @@ class CubeDeferDemo : AppInterface
 					return;
 				},
 					GpuStorageTextureReadWriteBinding(color_texture),
-				);
+				).pop();
 			// pre_edge
 			command_buffer
 				.compute(

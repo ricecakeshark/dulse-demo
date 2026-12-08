@@ -6,7 +6,7 @@ import app_list.compute.uniform.compute;
 import dulse;
 import dulse_sdl;
 import dulse_gfx;
-import dulse_preset;
+import dulse_gfx_preset;
 
 class ComputeDemo : AppInterface
 {
