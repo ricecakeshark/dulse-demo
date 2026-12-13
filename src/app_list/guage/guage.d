@@ -2,9 +2,9 @@ module app_list.guage.guage;
 
 import app_list.app_interface;
 import app_list.guage.uniform.guage;
-import dulse;
+import dulse_core;
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 
 class GuageDemo : AppInterface
 {

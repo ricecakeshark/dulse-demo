@@ -3,9 +3,9 @@ module app_list.cube_defer.cube_defer;
 import app_list.app_interface;
 import app_list.cube_defer;
 
-import dulse;
+import dulse_core;
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 import dulse_gfx_preset;
 
 import std.math;
@@ -105,7 +105,7 @@ class CubeDeferDemo : AppInterface
 		create_pipeline_light(gc, pipeline_light);
 		create_pipeline_pre_edge(gc, pipeline_pre_edge);
 		create_pipeline_post_edge(gc, pipeline_post_edge);
-		create_pipeline_post_blur(gc, pipeline_post_blur);
+		create_pipeline_blur_directional(gc, pipeline_post_blur);
 		create_pipeline_post_fog(gc, pipeline_post_fog);
 		create_pipeline_post_color(gc, pipeline_post_color);
 
@@ -239,8 +239,7 @@ class CubeDeferDemo : AppInterface
 	{
 		// render
 		command_buffer
-			.acquire_buffer()
-			.acquire_texture(swapchain_texture);
+			.begin(swapchain_texture);
 		if (swapchain_texture.handle !is null)
 		{
 			// g-buffer
@@ -362,7 +361,7 @@ class CubeDeferDemo : AppInterface
 				)
 					.push(
 						0,
-						UniformPostBlur(0.1, 5.0,),
+						UniformBlurDirectional(30.0, 10.0, 2, 4),
 						uniform_view,
 				)
 					.dispatch(
@@ -407,9 +406,9 @@ class CubeDeferDemo : AppInterface
 						0f, 0.25f, 0.5f,
 					),
 				UniformEdgeColor(
-					Vec4(1.0f, 1.0f, 0.0f, 1.0f),
-					Vec4(0.0f, 0.0f, 0.0f, 1.0f),
-					Vec4(0.0f, 1.0f, 1.0f, 1.0f),
+					Vec4(1.0f, 1.0f, 0.0f, 0.0f),
+					Vec4(0.0f, 0.0f, 0.0f, 0.0f),
+					Vec4(0.0f, 1.0f, 1.0f, 0.0f),
 				)
 				)
 					.dispatch(
@@ -452,7 +451,7 @@ class CubeDeferDemo : AppInterface
 			)
 			);
 		}
-		command_buffer.submit();
+		command_buffer.end();
 		return;
 	}
 

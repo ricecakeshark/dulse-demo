@@ -1,9 +1,9 @@
 module myapp;
 
 import app_list;
-import dulse;
+import dulse_core;
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 
 import std.conv : text;
 import std.stdio;
@@ -23,7 +23,7 @@ void main()
 	import std.process;
 	import std.exception : enforce;
 
-	auto builder = dulse.file.file.FileHandler("bin/win-x86_64/shader_build_helper.exe");
+	auto builder = dulse_core.file.file.FileHandler("bin/win-x86_64/shader_build_helper.exe");
 
 	enforce(builder.exist);
 	if (builder.exist)

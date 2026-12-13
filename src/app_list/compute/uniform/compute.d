@@ -1,7 +1,7 @@
 module app_list.compute.uniform.compute;
 
-import dulse.core;
-import dulse.math;
+import dulse_core.core;
+import dulse_core.math;
 
 struct UniformCompute
 {

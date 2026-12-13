@@ -1,6 +1,6 @@
 module app_list.particle.uniform.scene;
 
-import dulse.math.linalg.matrix;
+import dulse_core.math.linalg.matrix;
 /+
 struct UniformScene
 {

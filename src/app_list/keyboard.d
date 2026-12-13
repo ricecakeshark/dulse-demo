@@ -1,9 +1,9 @@
 module app_list.keyboard;
 
 import app_list.app_interface;
-import dulse;
+import dulse_core;
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 
 import std.stdio;
 

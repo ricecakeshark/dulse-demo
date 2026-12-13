@@ -1,7 +1,7 @@
 module app_list.text.pipeline.text;
 
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 
 GraphicsContext create_pipeline_text(
 	ref GraphicsContext graphics_context,

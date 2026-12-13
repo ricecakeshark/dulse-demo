@@ -2,8 +2,8 @@ module app_list.cube_defer.ecs.transform;
 
 import app_list.cube_defer.ecs;
 
-import dulse.entity;
-import dulse.math;
+import dulse_core.entity;
+import dulse_core.math;
 
 struct TransformComponent
 {

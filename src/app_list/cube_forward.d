@@ -4,9 +4,9 @@ import app_list.app_interface;
 import app_list.uniform;
 //import app_list.ecs;
 
-import dulse;
+import dulse_core;
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 
 class CubeForward : AppInterface
 {

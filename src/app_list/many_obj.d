@@ -2,9 +2,9 @@ module app_list.many_obj;
 /+
 import app_list.app_interface;
 import app_list.uniform;
-import dulse;
+import dulse_core;
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 import std.math;
 
 class ManyObject : AppInterface

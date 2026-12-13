@@ -1,5 +1,5 @@
 name "dulse-demo"
-description "demo application for dulse"
+description "demo application for dulse framework"
 authors "RiceShark"
 copyright "Copyright © 2025-2026, RiceShark"
 license "Mozilla Public License Version 2.0"
@@ -10,9 +10,9 @@ targetPath "build"
 workingDirectory "build"
 importPaths "src"
 
-dependency "dulse" version="~>0.2"
+dependency "dulse-core" version="~>0.2"
 dependency "dulse-sdl" version="~>0.2"
-dependency "dulse-gfx" version="~>0.2"
+dependency "dulse-runtime" version="~>0.2"
 dependency "dulse-gfx-preset" version="~>0.1"
 
 copyFiles "bgm/" "font/" "image/" "model/"

@@ -3,9 +3,9 @@ module app_list.particle.particle;
 import app_list.app_interface;
 import app_list.particle;
 
-import dulse;
+import dulse_core;
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 import dulse_gfx_preset;
 
 import std.math : PI_2;

@@ -2,7 +2,7 @@
 
 ## Overview
 
-feature overview application with Dulse.
+feature overview application with dulse framework.
 
 ## Lisence
 

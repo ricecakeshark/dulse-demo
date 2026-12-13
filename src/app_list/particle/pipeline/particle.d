@@ -1,7 +1,7 @@
 module app_list.particle.pipeline.particle;
 
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 
 GraphicsContext create_pipeline_particle_draw(
 	ref GraphicsContext graphics_context,
