@@ -158,7 +158,8 @@ class CubeDeferDemo : AppInterface
 		));
 		// object texture
 		object_image = new Surface();
-		object_image.load("./image/test_texture.png");
+		auto image_archive = new Archive("image/image.zip");
+		object_image.load_buffer(image_archive.read("test_texture.png"));
 		gc.create(object_texture);
 		object_texture.create(GpuTextureCreateInfo(
 				GpuTextureType._2d, GpuTextureFormat.r8g8b8a8_unorm,

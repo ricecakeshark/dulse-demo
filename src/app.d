@@ -59,7 +59,6 @@ void main()
 	import std.zip;
 	bgm_1.load_buffer(
 		music_archive.read(Path("Cat_life.mp3"))
-		//music_archive.expand(music_archive.directory["Cat_life.mp3"])
 	);
 	bgm_track.set(bgm_1).set_gain(0.2f).play();
 
