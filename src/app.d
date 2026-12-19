@@ -30,10 +30,10 @@ void main()
 	{
 		auto pid = spawnProcess(
 			[
-				builder.path,
-				"--src=shader/src/glsl", "--dest=shader/build/SPIRV",
-				"-v=2"
-			],
+			builder.path,
+			"--src=shader/src/glsl", "--dest=shader/build/SPIRV",
+			"-v=2"
+		],
 			stdin, stdout, stderr,
 		);
 		wait(pid);
@@ -48,10 +48,19 @@ void main()
 		GpuBackend.vulkan
 	);
 
+	Archive music_archive;
 	Track bgm_track;
 	Audio bgm_1;
+
+	music_archive = new Archive(Path("bgm/resource.zip"));
+
 	mixer.create(bgm_track, bgm_1);
-	bgm_1.load("./bgm/Cat_life.mp3");
+	//bgm_1.load("./bgm/Cat_life.mp3");
+	import std.zip;
+	bgm_1.load_buffer(
+		music_archive.read(Path("Cat_life.mp3"))
+		//music_archive.expand(music_archive.directory["Cat_life.mp3"])
+	);
 	bgm_track.set(bgm_1).set_gain(0.2f).play();
 
 	app_list = [
