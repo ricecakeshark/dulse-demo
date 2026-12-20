@@ -23,7 +23,7 @@ void main()
 	import std.process;
 	import std.exception : enforce;
 
-	auto builder = dulse_core.file.file.FileHandler("bin/win-x86_64/shader_build_helper.exe");
+	auto builder = dulse_core.io.filesystem.file.FileHandler("bin/win-x86_64/shader_build_helper.exe");
 
 	enforce(builder.exist);
 	if (builder.exist)
