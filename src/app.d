@@ -8,6 +8,7 @@ import dulse_runtime;
 import std.conv : text;
 import std.stdio;
 import core.memory : GC;
+import dulse_glslang.main;
 
 void main()
 {
@@ -38,6 +39,8 @@ void main()
 		);
 		wait(pid);
 	}
+
+	compile_shader();
 
 	core = new Core();
 	core.subsystem.append!(GfxSubsystemList)();

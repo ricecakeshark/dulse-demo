@@ -221,15 +221,15 @@ class ParticleDemo : AppInterface
 						ParamIndexedPrimitive(cast(uint) object_geometry.count_vertex, 100, 0, 0,)
 				);
 			},
-				[
+
 				GpuColorTargetInfo(
 					texture_alt.src, GpuLoadOp.clear, GpuStoreOp.store,
-				),
-			],
-				GpuDepthStencilTargetInfo(
-					depth_texture.handle,
-					1.0f,
-					GpuLoadOp.clear, GpuStoreOp.dont_care,
+			),
+
+			GpuDepthStencilTargetInfo(
+				depth_texture.handle,
+				1.0f,
+				GpuLoadOp.clear, GpuStoreOp.dont_care,
 			),
 			);
 			// blit
