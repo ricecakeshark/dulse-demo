@@ -24,7 +24,8 @@ void main()
 	import std.process;
 	import std.exception : enforce;
 
-	auto builder = dulse_core.io.filesystem.file.FileHandler("bin/win-x86_64/shader_build_helper.exe");
+	auto builder = dulse_core.io.filesystem.file.FileHandler(
+		"bin/win-x86_64/shader_build_helper.exe");
 
 	enforce(builder.exist);
 	if (builder.exist)
@@ -40,8 +41,6 @@ void main()
 		wait(pid);
 	}
 
-	compile_shader();
-
 	core = new Core();
 	core.subsystem.append!(GfxSubsystemList)();
 	core.initialize();
@@ -50,16 +49,14 @@ void main()
 		1920, 1080, "Dulse-demo with SDL3 GPU_API (Vulkan backend)",
 		GpuBackend.vulkan
 	);
+	graphics.context.shader.compile();
 
 	Archive music_archive;
 	Track bgm_track;
 	Audio bgm_1;
 
 	music_archive = new Archive(Path("bgm/resource.zip"));
-
 	mixer.create(bgm_track, bgm_1);
-	//bgm_1.load("./bgm/Cat_life.mp3");
-	import std.zip;
 	bgm_1.load_buffer(
 		music_archive.read(Path("Cat_life.mp3"))
 	);
