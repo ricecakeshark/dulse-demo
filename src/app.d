@@ -55,10 +55,10 @@ void main()
 	Track bgm_track;
 	Audio bgm_1;
 
-	music_archive = new Archive(Path("bgm/resource.zip"));
+	music_archive = new Archive("bgm/resource.zip");
 	mixer.create(bgm_track, bgm_1);
 	bgm_1.load_buffer(
-		music_archive.read(Path("Cat_life.mp3"))
+		music_archive.read("Cat_life.mp3")
 	);
 	bgm_track.set(bgm_1).set_gain(0.2f).play();
 
