@@ -46,7 +46,7 @@ class TransformSystem : IObjectSystem
 	{
 		import std.math;
 
-		foreach (index, entity; manager.entity.list)
+		foreach (index, entity; manager.query!TransformComponent())
 		{
 			scope float rad;
 			scope TimerResource timer;
