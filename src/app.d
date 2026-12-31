@@ -64,9 +64,10 @@ void main()
 
 	app_list = [
 		cast(AppInterface) new CubeDeferDemo(core),
-		new TextApp(core),
-		new ParticleDemo(core),
-		new ComputeDemo(core),
+		//new FlightDemo(core),
+		//new TextApp(core),
+		//new ParticleDemo(core),
+		//new ComputeDemo(core),
 		//new GuageDemo(core),
 	];
 	app_list[app_index].initialize();

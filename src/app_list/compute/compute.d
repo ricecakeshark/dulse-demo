@@ -8,7 +8,7 @@ import dulse_sdl;
 import dulse_runtime;
 import dulse_gfx_preset;
 
-class ComputeDemo : AppInterface
+/+class ComputeDemo : AppInterface
 {
 	Core core;
 	TimerSubsystem timer;
@@ -18,8 +18,10 @@ class ComputeDemo : AppInterface
 	SwapchainTexture swapchain_texture;
 	GraphicsPipeline render_pipeline;
 	ComputePipeline compute_pipeline;
-	GfxMesh object_mesh;
-	GfxGeometry!(VertexTex, uint) object_geometry;
+	//GfxMesh object_mesh;
+	//GfxGeometry!(VertexTex, uint) object_model;
+	GfxModel object_model;
+	GeometryStore geometry_store;
 
 	VertexBuffer vertex_buffer;
 	IndexBuffer index_buffer;
@@ -151,25 +153,29 @@ class ComputeDemo : AppInterface
 		);
 
 		// Geometry
-		FileHandler("./model/cube.obj").load_obj(object_geometry);
+		geometry_store = new GeometryStore();
+		FileHandler("./model/cube.obj").load_obj(object_model, geometry_store);
 
 		// Mesh
 		object_mesh.initialize(
-			VertexTex.sizeof * object_geometry.count_vertex,
-			uint.sizeof * object_geometry.count_index,
+			VertexTex.sizeof * object_model.count_vertex,
+			uint.sizeof * object_model.count_index,
 		);
-		object_mesh.set([object_geometry]);
+		object_mesh.set([object_model]);
 
 		// Buffer
 		gc.create(vertex_buffer, index_buffer);
-		vertex_buffer.create(object_geometry.count_vertex, object_geometry.stride_vertex);
-		index_buffer.create(object_geometry.count_index, GpuIndexElementSize._32bit);
+		vertex_buffer.create(
+			object_model.mesh[0].primitive_list[0].geometry.count_vertex,
+			object_model.stride_vertex,
+		);
+		index_buffer.create(object_model.count_index, GpuIndexElementSize._32bit);
 
 		// upload
 		GpuBufferTransferBuffer buffer_transfer_buffer;
 		GpuTextureTransferBuffer tb_texture;
 		gc.create(buffer_transfer_buffer, tb_texture);
-		buffer_transfer_buffer.prepare(object_geometry);
+		buffer_transfer_buffer.prepare(object_model);
 		tb_texture.prepare(object_image);
 
 		cb
@@ -273,7 +279,7 @@ class ComputeDemo : AppInterface
 				)
 					.push_vertex(1, vertex_view, vertex_model)
 					.push_fragment(0, fragment_scene, fragment_view, fragment_model, fragment_light,)
-					.draw_indexed(ParamIndexedPrimitive(cast(uint) object_geometry.count_index, 1, 0, 0, 0));
+					.draw_indexed(ParamIndexedPrimitive(cast(uint) object_model.count_index, 1, 0, 0, 0));
 			},
 				color_target_info,
 				depth_target_info,
@@ -311,4 +317,4 @@ class ComputeDemo : AppInterface
 	{
 		return 0;
 	}
-}
+}+/

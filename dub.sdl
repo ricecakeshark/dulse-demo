@@ -14,6 +14,7 @@ dependency "dulse-core" version="~>0.2"
 dependency "dulse-sdl" version="~>0.2"
 dependency "dulse-runtime" version="~>0.2"
 dependency "dulse-gfx-preset" version="~>0.1"
+dependency "tinygltf" version="~>1.0"
 
 copyFiles "bgm/" "font/" "image/" "model/"
 lflags "/LIBPATH:$PACKAGE_DIR\\lib\\win_x86-64" platform="windows-x86_64"

@@ -1,5 +1,5 @@
 module app_list.text.text;
-
+/+
 import app_list.app_interface;
 import app_list.text;
 
@@ -265,3 +265,4 @@ struct UniformFragmentConfig
 	float width_glow;
 	float softness;
 }
++/

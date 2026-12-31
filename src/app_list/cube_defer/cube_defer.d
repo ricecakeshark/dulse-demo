@@ -27,11 +27,14 @@ class CubeDeferDemo : AppInterface
 	Texture depth_texture;
 	Texture albedo_texture, normal_texture, color_texture, material_texture, entity_texture, edge_texture;
 	TextureAlternate alt_texture;
-	Sampler sampler_nearest, sampler_smooth;
+	GpuSampler sampler_nearest, sampler_smooth;
 	GpuFence fence;
 
 	GfxMesh object_mesh;
-	GfxGeometry!(VertexTex, uint) object_geometry;
+	GfxModel sphere_model;
+	GeometryStore geometry_store;
+	//Model sphere_model;
+
 	VertexBuffer vertex_buffer;
 	IndexBuffer index_buffer;
 	StorageBuffer light_buffer;
@@ -170,26 +173,43 @@ class CubeDeferDemo : AppInterface
 		sampler_nearest.set_to(object_texture);
 
 		// Geometry
-		FileHandler("./model/sphere_ico_1.obj").load_obj(object_geometry);
+		geometry_store = new GeometryStore();
+		FileHandler("model/sphere_ico_1.obj")
+			.load_obj(sphere_model, geometry_store);
+		import std.stdio;
+			writeln(sphere_model);
+			writeln(geometry_store.pool_map);
+		//sphere_model = new Model("model/sphere_ico_1.glb");
+		//Vec3[] temp_vertex;
 
+		/+FileHandler("./model/sphere_ico_1.obj")
+			.load_obj!((VertexTex,uint))(sphere_model, geometry_store);
+		+/
 		// Mesh
+		/+
 		object_mesh.initialize(
-			VertexTex.sizeof * object_geometry.count_vertex,
-			uint.sizeof * object_geometry.count_index,
+			VertexTex.sizeof * object_mesh.count_vertex,
+			uint.sizeof * object_mesh.count_index,
 		);
-		object_mesh.set([object_geometry]);
+		object_mesh.set([sphere_model]);
+		+/
 
 		// Buffer
 		gc.create(vertex_buffer, index_buffer, light_buffer);
-		vertex_buffer.create(object_geometry.count_vertex, object_geometry.stride_vertex);
-		index_buffer.create(object_geometry.count_index, GpuIndexElementSize._32bit);
+		auto binding = sphere_model.mesh[0].primitive[0].geometry.get_binding();
+		vertex_buffer.create(
+			binding.count_vertex, binding.stride_vertex
+		);
+		index_buffer.create(
+			binding.count_index, GpuIndexElementSize._32bit
+		);
 		light_buffer.create(16 + (LightPoint.sizeof * uniform_light.list.length));
 
 		// upload
 		GpuBufferTransferBuffer buffer_transfer_buffer, btb_light;
 		GpuTextureTransferBuffer tb_texture;
 		gc.create(buffer_transfer_buffer, btb_light, tb_texture);
-		buffer_transfer_buffer.prepare(object_geometry);
+		buffer_transfer_buffer.prepare(binding);
 		btb_light.create(16 + (LightPoint.sizeof * uniform_light.list.length))
 			.map()
 			.set_array(uniform_light.list)
@@ -269,7 +289,11 @@ class CubeDeferDemo : AppInterface
 					)
 						.push_vertex(1, uniform_model_vert)
 						.push_fragment(1, uniform_model_frag)
-						.draw_indexed(ParamIndexedPrimitive(cast(uint) object_geometry.count_index, 1, 0, 0, 0));
+						.draw_indexed(
+							ParamIndexedPrimitive(
+								cast(uint) sphere_model.mesh[0].primitive[0].geometry.get_binding.count_index, 1, 0, 0, 0
+							)
+						);
 				}
 				return;
 			},
